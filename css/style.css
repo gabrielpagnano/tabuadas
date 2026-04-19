@@ -1,0 +1,152 @@
+* {
+    margin: 0; 
+    padding: 0; 
+    box-sizing: border-box;
+}
+
+body {
+    background-color: lightgray;
+    display: flex;
+    justify-content: center;
+    padding: 1%;
+    font-family: Georgia, 'Times New Roman', Times, serif;
+}
+
+.card {
+    background-color: white;
+    border: 2px solid darkcyan;
+    border-radius: 10px;
+    padding-bottom: 20px;
+    margin-bottom: 20px;
+    width: 320px;       /* Define uma largura fixa para o bloco */
+}
+
+.card header {
+    background-color: darkcyan;
+    color: white;
+    /* 1. Definimos o mesmo padding para cima e para baixo */
+    padding: 25px 0;
+    text-align: center;
+    /* 2. Removemos qualquer espaço extra que os filhos possam criar */
+    display: flex;
+    flex-direction: column;
+    gap: 5px; /* Controla o espaço entre o título, o texto e o triângulo */
+}
+
+.card header h2 {
+    font-size: 1.5rem;
+    margin-bottom: 0; 
+    margin: 0; /* Mata a margem padrão que empurra o título para baixo */
+    line-height: 1; /* Garante que a "caixa" do texto seja do tamanho da letra */  
+}
+
+.card header p {
+    font-size: 0.9rem;
+    font-style: italic;
+    opacity: 0.5;
+    margin: 0; /* Mata a margem padrão */
+}
+
+.shape {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 40px; /* Tamanho do ícone/forma */
+    color: lightskyblue;   /* Ou a cor que você escolher para os ícones */
+    margin: 10px 0;
+    /* Remove qualquer espaço de linha herdado */
+    line-height: 0;
+}
+
+.shape span {
+    display: block; /* Tira o comportamento de "letra" */
+    line-height: 0.5; /* Ajuste fino: diminui a caixa do símbolo */
+    padding: 0;
+    margin: 0;
+    filter: drop-shadow(2px 2px 0px rgba(0,0,0,0.1));
+}
+
+.contas {
+
+    padding: 10px 20px;
+
+}
+
+.contas h3 {
+    color: lightskyblue;
+    margin-top: 15px;
+    margin-bottom: 10px;
+    border-bottom: 2px solid lightskyblue;
+    padding-bottom: 5px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+}
+
+th, td {
+    border: 1px solid gray;
+    padding: 10px;
+    text-align: center;
+    width: 50%;
+}
+
+th {
+    background-color: lightblue;
+    color: white;
+    font-weight: bold;
+}
+
+/* Primeiro, criamos a "receita" da animação */
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateX(-10px); /* Começa um pouco para a esquerda */
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);    /* Termina na posição real */
+    }
+}
+
+/* Aplicamos a regra geral aos resultados */
+.animar-resultado {
+    display: inline-block;
+    opacity: 0; /* Começam invisíveis */
+    animation-name: aparecer;
+    animation-duration: 2.5s;
+    animation-fill-mode: forwards; /* Mantém o resultado visível após animar */
+}
+
+/* Agora, definimos o "atraso" (delay) de cada um individualmente */
+/* O primeiro aparece em 0.5s, o segundo em 1s, o terceiro em 1.5s... */
+
+tr:nth-child(1) .animar-resultado { animation-delay: 1.0s; }
+tr:nth-child(2) .animar-resultado { animation-delay: 3.0s; }
+tr:nth-child(3) .animar-resultado { animation-delay: 5.0s; }
+tr:nth-child(4) .animar-resultado { animation-delay: 7.0s; }
+tr:nth-child(5) .animar-resultado { animation-delay: 9.0s; }
+tr:nth-child(6) .animar-resultado { animation-delay: 11.0s; }
+tr:nth-child(7) .animar-resultado { animation-delay: 13.0s; }
+tr:nth-child(8) .animar-resultado { animation-delay: 15.0s; }
+tr:nth-child(9) .animar-resultado { animation-delay: 17.0s; }
+tr:nth-child(10) .animar-resultado { animation-delay: 19.0s; }
+tr:nth-child(11) .animar-resultado { animation-delay: 21.0s; }
+
+
+/* E assim por diante para todas as linhas */
+
+.tabuada-container {
+    display: flex;
+    /* Distribui o espaço sobrando de forma igual entre e ao redor dos cards */
+    justify-content: space-evenly; 
+    /* Alinha todos pelo topo caso uma tabela seja maior que a outra */
+    align-items: flex-start;
+    /* Permite que eles pulem de linha no celular (importante!) */
+    flex-wrap: wrap;
+    gap: 20px;
+    width: 100%;
+    padding: 20px;
+}
